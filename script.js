@@ -1,111 +1,34 @@
-const menuBtn = document.getElementById("menuBtn");
-const nav = document.getElementById("nav");
-menuBtn.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
-  menuBtn.setAttribute("aria-expanded", String(open));
-});
-document.querySelectorAll("nav a").forEach(link => link.addEventListener("click", () => nav.classList.remove("open")));
+const menuBtn=document.getElementById("menuBtn"),nav=document.getElementById("nav");
+menuBtn?.addEventListener("click",()=>nav.classList.toggle("open"));
+document.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
+document.getElementById("year").textContent=new Date().getFullYear();
 
-document.getElementById("year").textContent = new Date().getFullYear();
+const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) entry.target.classList.add("visible");
-  });
-}, { threshold: 0.12 });
-document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
-
-const cursorGlow = document.getElementById("cursorGlow");
-window.addEventListener("pointermove", event => {
-  cursorGlow.style.left = `${event.clientX}px`;
-  cursorGlow.style.top = `${event.clientY}px`;
-});
-
-const screenshotData = [
-  ["Dashboard","assets/screenshots/dashboard.png"],
-  ["Login","assets/screenshots/login.png"],
-  ["Product Master","assets/screenshots/product-master.png"],
-  ["Purchase Entry","assets/screenshots/purchase-entry.png"],
-  ["Sales Entry","assets/screenshots/sales-entry.png"],
-  ["Inventory","assets/screenshots/inventory.png"],
-  ["Party Management","assets/screenshots/party-management.png"],
-  ["Reports","assets/screenshots/reports.png"],
-  ["Accounts Reports","assets/screenshots/reports-accounts.png"],
-  ["Payments","assets/screenshots/payments.png"],
-  ["Delivery Challan","assets/screenshots/delivery-challan.png"],
-  ["Estimate Entry","assets/screenshots/estimate-entry.png"],
-  ["Sale Return","assets/screenshots/sale-return.png"],
-  ["Stock Ledger","assets/screenshots/stock-ledger.png"],
-  ["Expiry Report","assets/screenshots/expiry-report.png"],
-  ["Low Stock Report","assets/screenshots/low-stock-report.png"],
-  ["Data Migration Wizard","assets/screenshots/data-migration-wizard.png"],
-  ["Settings","assets/screenshots/settings.png"],
-  ["Firm Profile","assets/screenshots/firm-profile.png"]
+const heroShots=[
+"assets/nextgen/dashboard.webp",
+"assets/nextgen/reports.webp",
+"assets/nextgen/sales.webp",
+"assets/nextgen/print-themes.webp"
 ];
+const heroShot=document.getElementById("heroShot");let heroIndex=0;
+if(heroShot&&!reduceMotion){setInterval(()=>{heroIndex=(heroIndex+1)%heroShots.length;heroShot.style.opacity=".12";setTimeout(()=>{heroShot.src=heroShots[heroIndex];heroShot.style.opacity="1"},220)},4300)}
 
-const heroSlider = document.getElementById("heroSlider");
-let heroIndex = 0;
-setInterval(() => {
-  heroIndex = (heroIndex + 1) % 6;
-  heroSlider.style.opacity = "0";
-  setTimeout(() => {
-    heroSlider.src = screenshotData[heroIndex][1];
-    heroSlider.style.opacity = "1";
-  }, 230);
-}, 3000);
+const shots=[
+{title:"Dashboard",src:"assets/nextgen/dashboard.webp",caption:"Live sales, purchase, stock and performance analytics."},
+{title:"Sign In",src:"assets/nextgen/login.webp",caption:"Premium secure sign-in with offline-first positioning."},
+{title:"Sales Entry",src:"assets/nextgen/sales.webp",caption:"Modern GST billing with customer, payment and tax details."},
+{title:"Reports",src:"assets/nextgen/reports.webp",caption:"GST, ledgers, trial balance, P&L, stock and more."},
+{title:"Print Themes",src:"assets/nextgen/print-themes.webp",caption:"Multiple professional invoice layouts with visual previews."},
+{title:"Audit Log",src:"assets/nextgen/audit.webp",caption:"Searchable security and activity history."}
+];
+const image=document.getElementById("showcaseImage"),title=document.getElementById("shotTitle"),caption=document.getElementById("shotCaption");
+document.querySelectorAll(".shot-btn").forEach(btn=>btn.addEventListener("click",()=>{const i=Number(btn.dataset.index);document.querySelectorAll(".shot-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");image.style.opacity=".12";setTimeout(()=>{image.src=shots[i].src;title.textContent=shots[i].title;caption.textContent=shots[i].caption;image.style.opacity="1"},160)}));
 
-const showcaseImage = document.getElementById("showcaseImage");
-const shotTitle = document.getElementById("shotTitle");
-const shotCount = document.getElementById("shotCount");
-const thumbStrip = document.getElementById("thumbStrip");
-let currentShot = 0;
+const copy=document.getElementById("copySha"),toast=document.getElementById("toast");
+copy?.addEventListener("click",async()=>{const value=document.getElementById("shaValue").textContent.trim();try{await navigator.clipboard.writeText(value);toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),1600)}catch{copy.textContent="Select & copy"}});
 
-screenshotData.forEach(([title, src], index) => {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.innerHTML = `<img src="${src}" alt="${title} thumbnail" loading="lazy">`;
-  button.addEventListener("click", () => showShot(index));
-  thumbStrip.appendChild(button);
-});
-
-function showShot(index) {
-  currentShot = (index + screenshotData.length) % screenshotData.length;
-  const [title, src] = screenshotData[currentShot];
-  showcaseImage.style.opacity = "0";
-  setTimeout(() => {
-    showcaseImage.src = src;
-    shotTitle.textContent = title;
-    shotCount.textContent = `${String(currentShot + 1).padStart(2,"0")} / ${screenshotData.length}`;
-    showcaseImage.style.opacity = "1";
-    [...thumbStrip.children].forEach((el, i) => el.classList.toggle("active", i === currentShot));
-  }, 180);
-}
-showShot(0);
-document.getElementById("prevShot").addEventListener("click", () => showShot(currentShot - 1));
-document.getElementById("nextShot").addEventListener("click", () => showShot(currentShot + 1));
-
-const lightbox = document.getElementById("lightbox");
-const lightboxImg = document.getElementById("lightboxImg");
-document.getElementById("showcaseWindow").addEventListener("click", () => {
-  lightboxImg.src = screenshotData[currentShot][1];
-  lightbox.classList.add("open");
-  lightbox.setAttribute("aria-hidden", "false");
-});
-function closeLightbox() {
-  lightbox.classList.remove("open");
-  lightbox.setAttribute("aria-hidden", "true");
-  lightboxImg.src = "";
-}
-document.getElementById("closeLightbox").addEventListener("click", closeLightbox);
-lightbox.addEventListener("click", event => { if (event.target === lightbox) closeLightbox(); });
-document.addEventListener("keydown", event => { if (event.key === "Escape") closeLightbox(); });
-
-document.querySelectorAll(".tilt").forEach(card => {
-  card.addEventListener("pointermove", event => {
-    const rect = card.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    card.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-3px)`;
-  });
-  card.addEventListener("pointerleave", () => card.style.transform = "");
-});
+const film=document.querySelector(".film-frame video");
+if(film&&!reduceMotion){const filmIO=new IntersectionObserver(entries=>entries.forEach(e=>e.isIntersecting?film.play().catch(()=>{}):film.pause()),{threshold:.12});filmIO.observe(film)}
