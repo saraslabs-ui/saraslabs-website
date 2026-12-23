@@ -29,3 +29,12 @@ git add .
 git commit -m "chore: remove Saras Poll and refocus SARASLabs website"
 git push origin main
 ```
+
+
+## AdSense and policy pages
+- Added About, Privacy Policy, Terms & Conditions and Contact pages.
+- Added footer links across the site.
+- The Google AdSense publisher script is included in the head of each HTML page.
+- Added robots.txt and sitemap.xml.
+
+Review all business details and legal wording before submitting the site for advertising review.
