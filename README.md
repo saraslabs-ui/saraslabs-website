@@ -38,3 +38,15 @@ git push origin main
 - Added robots.txt and sitemap.xml.
 
 Review all business details and legal wording before submitting the site for advertising review.
+
+
+## SARASLabs Academy (Phase 1)
+- Added an Academy navigation link to the main website pages.
+- Added the first responsive, light-theme Academy frontend in `academy/`.
+- The Academy frontend is a separate static entry point intended for `academy.saraslabs.in`.
+- `academy/DEPLOYMENT.txt` contains the separate GitHub Pages and DNS deployment outline.
+- The existing root `CNAME` remains `saraslabs.in`.
+
+This phase establishes the public-facing Academy experience only. Student accounts,
+course administration, protected video delivery, enrolments, payments, assessments,
+live classes and progress tracking require the subsequent backend and application phases.
